@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /setup/
+
+# Flag: root{R0bot5_ar3_1nsan3}

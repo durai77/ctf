@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+  {{ Assets.css("assets/scss/main.scss") }}
+  <style>
+    /* ═══════════════════════════════════════════
+       CHALLENGE CARDS — Cybercom Terminal Style
+    ═══════════════════════════════════════════ */
+
+    /* Category Headers */
+    .category-header {
+      position: relative;
+      padding-left: 0;
+    }
+
+    .category-header h3 {
+      font-family: var(--cyber-heading, 'Orbitron', monospace) !important;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 1rem;
+      color: var(--cyber-cyan, #ff4d6a) !important;
+      text-shadow: 0 0 10px rgba(255, 77, 106, 0.3);
+      border: none;
+      padding-left: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .category-header h3::before {
+      content: '//';
+      color: var(--cyber-green, #ff0040);
+      opacity: 0.5;
+      font-family: var(--cyber-mono, monospace);
+    }
+
+    .category-header h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(255, 77, 106, 0.3), transparent);
+    }
+
+    /* Challenge Button — Terminal Card */
+    .challenge-button {
+      border: 1px solid var(--cyber-border, #2a1520) !important;
+      border-radius: 2px !important;
+      background: linear-gradient(135deg, rgba(13, 17, 23, 0.95), rgba(17, 24, 32, 0.95)) !important;
+      color: var(--cyber-text, #c9d1d9) !important;
+      box-shadow: none;
+      padding: 1rem 1.25rem !important;
+      transition: all 0.3s ease !important;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .challenge-button::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--cyber-cyan, #ff4d6a);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .challenge-button:hover {
+      border-color: var(--cyber-green, #ff0040) !important;
+      background: linear-gradient(135deg, rgba(13, 17, 23, 1), rgba(255, 0, 64, 0.04)) !important;
+      box-shadow: 0 0 20px rgba(255, 0, 64, 0.08), inset 0 0 30px rgba(255, 0, 64, 0.02);
+      transform: translateY(-2px);
+    }
+
+    .challenge-button:hover::before {
+      opacity: 1;
+    }
+
+    .challenge-button:active {
+      transform: translateY(0);
+    }
+
+    /* Inner Content */
+    .challenge-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Challenge Name */
+    .challenge-name {
+      font-family: var(--cyber-mono, monospace) !important;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.3;
+      color: var(--cyber-text, #c9d1d9);
+      transition: color 0.3s ease;
+    }
+
+    .challenge-button:hover .challenge-name {
+      color: var(--cyber-green, #ff0040);
+      text-shadow: 0 0 8px rgba(255, 0, 64, 0.3);
+    }
+
+    /* Points Value */
+    .challenge-value {
+      display: inline-block;
+      border: 1px solid var(--cyber-green, #ff0040);
+      background-color: rgba(255, 0, 64, 0.08);
+      color: var(--cyber-green, #ff0040);
+      font-family: var(--cyber-mono, monospace) !important;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 1px;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .challenge-button:hover .challenge-value {
+      background-color: rgba(255, 0, 64, 0.15);
+      box-shadow: 0 0 8px rgba(255, 0, 64, 0.2);
+    }
+
+    /* Category Tag */
+    .challenge-category-tag {
+      display: inline-block;
+      border: 1px solid var(--cyber-cyan, #ff4d6a);
+      background-color: rgba(255, 77, 106, 0.08);
+      color: var(--cyber-cyan, #ff4d6a);
+      font-family: var(--cyber-mono, monospace) !important;
+      font-weight: 600;
+      font-size: 0.6rem;
+      padding: 1px 8px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-radius: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .challenge-button:hover .challenge-category-tag {
+      background-color: rgba(255, 77, 106, 0.15);
+      box-shadow: 0 0 6px rgba(255, 77, 106, 0.2);
+    }
+
+    /* ── SOLVED STATE ── */
+    .challenge-button.challenge-solved {
+      border-color: var(--cyber-green, #ff0040) !important;
+      background: linear-gradient(135deg, rgba(255, 0, 64, 0.08), rgba(255, 0, 64, 0.03)) !important;
+    }
+
+    .challenge-button.challenge-solved::before {
+      opacity: 1;
+      background: var(--cyber-green, #ff0040);
+      box-shadow: 0 0 8px rgba(255, 0, 64, 0.5);
+    }
+
+    .challenge-button.challenge-solved .challenge-name {
+      color: var(--cyber-green, #ff0040);
+    }
+
+    .challenge-button.challenge-solved .challenge-value {
+      background-color: rgba(255, 0, 64, 0.15);
+      border-color: var(--cyber-green, #ff0040);
+    }
+
+    .challenge-button.challenge-solved .challenge-category-tag {
+      border-color: var(--cyber-green, #ff0040);
+      color: var(--cyber-green, #ff0040);
+      background-color: rgba(255, 0, 64, 0.08);
+    }
+
+    .challenge-button.challenge-solved:hover {
+      box-shadow: 0 0 25px rgba(255, 0, 64, 0.15), inset 0 0 30px rgba(255, 0, 64, 0.03);
+    }
+
+    /* ── Status indicator ── */
+    .challenge-status {
+      font-family: var(--cyber-mono, monospace);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .challenge-button.challenge-solved .challenge-status {
+      color: var(--cyber-green, #00ff41);
+    }
+
+    .challenge-button:not(.challenge-solved) .challenge-status {
+      color: var(--cyber-text-dim, #8b949e);
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div class="jumbotron">
+    <div class="container">
+      <h1>
+        {% trans %}Challenges{% endtrans %}
+      </h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        {% include "components/errors.html" %}
+      </div>
+    </div>
+
+    <div 
+      x-data="ChallengeBoard" 
+      @load-challenges.window="loadChallenges()" 
+      @load-challenge.window="loadChallenge($event.detail)"
+    >
+      <div
+          x-ref="challengeWindow" id="challenge-window" class="modal fade" tabindex="-1" role="dialog" x-data=""
+          x-html="$store.challenge.data.view"
+      ></div>
+
+      <div x-show="!loaded">
+        <div class="min-vh-50 d-flex align-items-center">
+          <div class="text-center w-100">
+            <span class="glitch-loader" data-glitch="LOADING">LOADING</span>
+          </div>
+        </div>
+      </div>
+
+      <div x-show="loaded">
+        <template x-for="(category, idx) in getCategories()" :key="idx">
+          <div class="pt-5">
+            <div class="category-header mb-3">
+              <h3 x-text="category"></h3>
+            </div>
+
+            <div class="category-challenges d-flex flex-column">
+              <div class="challenges-row row">
+                <template x-for="(c, idx) in getChallenges(category)" :key="c.id">
+                  <div class="col-sm-6 col-md-4 col-lg-3 my-3">
+                    <button
+                        class="challenge-button w-100 h-100"
+                        :class="[
+                          c.solved_by_me ? 'challenge-solved' : '',
+                          ...c.tags.map((tag) => `tag-${tag.value.replace(/ /g, '-')}`),
+                        ];"
+                        :value="c.id" @click="loadChallenge(c.id)"
+                    >
+                      <div class="challenge-inner">
+                        <div class="mb-1">
+                          <span class="challenge-category-tag" x-text="category"></span>
+                        </div>
+                        <p class="challenge-name mb-1" x-text="c.name"></p>
+                        <div class="d-flex align-items-center gap-2">
+                          <span class="challenge-value" x-text="c.value + ' PTS'"></span>
+                        </div>
+                        <div class="challenge-status" x-text="c.solved_by_me ? '[ COMPLETED ]' : '[ ACTIVE ]'"></div>
+                      </div>
+                    </button>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/challenges.js") }}
+{% endblock %}

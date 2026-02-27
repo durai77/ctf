@@ -1,0 +1,160 @@
+/* Challenge styles — Neo-Brutalist
+-------------------------------------------------- */
+
+.challenge-desc {
+  overflow-wrap: anywhere;
+
+  img {
+    max-width: 100%;
+  }
+}
+
+/* ── Category header ── */
+.category-header h3 {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-left: 6px solid #ef4444;
+  padding-left: 12px;
+}
+
+/* ── Challenge card (base) ── */
+.challenge-button {
+  border: 4px solid #000 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(to bottom, #ffffff, #f3f4f6, #e5e7eb) !important;
+  color: #000 !important;
+  box-shadow: 8px 8px 0 0 #000;
+  padding: 1.25rem !important;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease !important;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+
+  &:hover {
+    transform: scale(1.04);
+    box-shadow: 12px 12px 0 0 #000;
+    background: linear-gradient(to bottom, #e5e7eb, #ffffff) !important;
+  }
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 4px 4px 0 0 #000;
+  }
+}
+
+/* ── Inner content ── */
+.challenge-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.challenge-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.2;
+  transition: color 0.4s ease;
+}
+
+.challenge-button:hover .challenge-name {
+  color: #1e40af;
+}
+
+.challenge-value {
+  display: inline-block;
+  border: 2px solid #000;
+  background-color: #ef4444;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  transition: background-color 0.4s ease, transform 0.4s ease;
+}
+
+.challenge-button:hover .challenge-value {
+  background-color: #1d4ed8;
+  transform: scale(1.08);
+}
+
+.challenge-category-tag {
+  display: inline-block;
+  border: 2px solid #000;
+  background-color: #ef4444;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.7rem;
+  padding: 1px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background-color 0.4s ease;
+}
+
+.challenge-button:hover .challenge-category-tag {
+  background-color: #1d4ed8;
+  color: #fde68a;
+}
+
+/* ── Solved state ── */
+.challenge-button.challenge-solved {
+  border-color: #000 !important;
+  background: linear-gradient(to bottom, #bbf7d0, #22c55e, #16a34a) !important;
+  color: #000 !important;
+
+  .challenge-value {
+    background-color: #15803d;
+    border-color: #000;
+  }
+
+  .challenge-category-tag {
+    background-color: #15803d;
+  }
+
+  &:hover {
+    background: linear-gradient(to bottom, #16a34a, #bbf7d0) !important;
+    transform: scale(1.04);
+    box-shadow: 12px 12px 0 0 #000;
+  }
+}
+
+/* ── Dark mode ── */
+[data-bs-theme="dark"] .challenge-button {
+  border-color: #e5e7eb !important;
+  background: linear-gradient(to bottom, #1f2937, #111827, #0f172a) !important;
+  color: #f9fafb !important;
+  box-shadow: 8px 8px 0 0 #e5e7eb;
+
+  &:hover {
+    background: linear-gradient(to bottom, #0f172a, #1f2937) !important;
+    box-shadow: 12px 12px 0 0 #e5e7eb;
+  }
+
+  &:active {
+    box-shadow: 4px 4px 0 0 #e5e7eb;
+  }
+
+  .challenge-name {
+    color: #f9fafb;
+  }
+
+  &:hover .challenge-name {
+    color: #93c5fd;
+  }
+
+  &.challenge-solved {
+    border-color: #e5e7eb !important;
+    background: linear-gradient(to bottom, #166534, #22c55e, #16a34a) !important;
+    box-shadow: 8px 8px 0 0 #e5e7eb;
+
+    &:hover {
+      background: linear-gradient(to bottom, #16a34a, #166534) !important;
+      box-shadow: 12px 12px 0 0 #e5e7eb;
+    }
+  }
+}
+
+[data-bs-theme="dark"] .category-header h3 {
+  color: #f9fafb;
+}
